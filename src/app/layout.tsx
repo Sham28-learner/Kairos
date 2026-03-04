@@ -1,4 +1,5 @@
 import { Outfit, Playfair_Display } from "next/font/google";
+import { Navbar } from "@/components/Navbar";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -14,8 +15,8 @@ const playfair = Playfair_Display({
 });
 
 export const metadata = {
-  title: "AEC | Alternate Ending Creator",
-  description: "Rewrite the destiny of classic literature.",
+  title: "Kairos | Rewrite the Ending",
+  description: "Rewrite the destiny of classic literature. Branch timelines. Inscribe your legacy.",
 };
 
 export default function RootLayout({
@@ -25,7 +26,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${outfit.variable} ${playfair.variable}`}>
-      <body className="antialiased bg-[#0F172A] text-[#F8FAFC] font-sans">
+      <body className="antialiased bg-[#0F172A] text-[#F8FAFC] font-sans pt-[72px]">
+        <Navbar />
         {children}
       </body>
     </html>

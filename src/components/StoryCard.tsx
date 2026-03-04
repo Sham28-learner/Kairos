@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 
 interface StoryCardProps {
     story: {
@@ -13,7 +14,7 @@ interface StoryCardProps {
 
 export const StoryCard: React.FC<StoryCardProps> = ({ story }) => {
     return (
-        <div className="group relative flex flex-col overflow-hidden rounded-2xl glass-morphism transition-all hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(56,189,248,0.2)]">
+        <Link href={`/stories/${story.id}`} className="block group relative flex flex-col overflow-hidden rounded-2xl glass-morphism transition-all hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(56,189,248,0.2)]">
             {/* Glow Effect */}
             <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-sky-500 to-amber-500 opacity-0 blur transition duration-500 group-hover:opacity-20" />
 
@@ -56,9 +57,9 @@ export const StoryCard: React.FC<StoryCardProps> = ({ story }) => {
                     </p>
 
                     <footer className="mt-auto flex items-center justify-between border-t border-white/5 pt-4">
-                        <button className="relative overflow-hidden rounded-full bg-white/5 px-6 py-2 text-xs font-bold text-white transition-all hover:bg-sky-500 hover:text-slate-900">
-                            <span className="relative z-10">Explore Threads</span>
-                        </button>
+                        <span className="relative overflow-hidden rounded-full bg-white/5 px-6 py-2 text-xs font-bold text-white transition-all group-hover:bg-sky-500 group-hover:text-slate-900">
+                            Explore Threads →
+                        </span>
                         <div className="flex -space-x-2">
                             {[1, 2, 3].map(i => (
                                 <div key={i} className="h-6 w-6 rounded-full border-2 border-slate-900 bg-slate-800" title="Recent Contributor" />
@@ -67,6 +68,6 @@ export const StoryCard: React.FC<StoryCardProps> = ({ story }) => {
                     </footer>
                 </div>
             </div>
-        </div>
+        </Link>
     );
 };
